@@ -22,16 +22,19 @@ const generateAccesstokenandRefreshtoken = async(userId) => {
 
 
 const registeruser = asyncHandler(async(req , res) => {
-    const {username , email , number , password} = req.body
+    const {username , email , number , password , role} = req.body
     console.log('req=>' , req.body)
     console.log('req=>' , req.files)
 
-    if([username,email,number,password].some((feilds) => feilds?.trim() === '')){
+    if([username,email,number,password , role].some((feilds) => feilds?.trim() === '')){
         return res.status(400).json({
             success:false,
             message:"All feilds are required"
         })
     }
+
+    
+    
 
     const exsistuser = await User.findOne({
         $or:[{username} , {email}]
@@ -62,6 +65,8 @@ const registeruser = asyncHandler(async(req , res) => {
     })
   }
 
+
+
  const user = await User.create({
     username:username.toLowerCase(),
     email,
@@ -70,7 +75,9 @@ const registeruser = asyncHandler(async(req , res) => {
     avatar: {
   public_id: uploadavatar.public_id,
   url: uploadavatar.secure_url
-}
+},
+role,
+
 
   })
 
@@ -101,6 +108,8 @@ const loginuser = asyncHandler(async(req,res) => {
         })
     }
 
+   
+
     const user = await User.findOne({
         $or:[{username} , {email}]
     })
@@ -111,6 +120,14 @@ const loginuser = asyncHandler(async(req,res) => {
             message:"user does not exsist"
 
         })
+    }
+
+    if(!user.role){
+        return res.status(401).json({
+            success:false,
+            message:"role does not exsist"
+        })
+
     }
 
     const passwordcheck = await user.isPasswordCorrect(password)

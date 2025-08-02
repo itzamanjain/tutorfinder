@@ -3,7 +3,7 @@ import bcrypt from "bcrypt"
 import jwt from 'jsonwebtoken'
 
 
-const Userschema = mongoose.Schema({
+const Userschema = new mongoose.Schema({
     username:{
         type:String,
         required:true
@@ -33,10 +33,16 @@ const Userschema = mongoose.Schema({
         }
     },
 
+    role:{
+        type:String,
+        enum:['teacher' , 'student'],
+        required:true
+
+    },
+   
+
     refreshtoken:{
         type:String,
-        
-
     }
 
 })
@@ -63,7 +69,7 @@ Userschema.methods.generateAccesstoken = function(){
     process.env.JWT_ACCESS_TOKEN,
 
     {
-        expiresIn:'1h'
+        expiresIn:'10h'
     }
 
 )

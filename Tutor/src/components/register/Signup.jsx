@@ -9,28 +9,17 @@ function Signup() {
         email:'',
         number:'',
         password:'',
+        role:'',
         avatar:null
     })
     const [message , setmessage] = useState('')
-    const [option , setoption] = useState(false)
-    const [role , setrole] = useState(false)
+
     const navigator = useNavigate()
 
-    const getoption = () => {
-        setoption(true)
-    }
- const handleRoleChange = (selected) => {
-    setTimeout(() => {
-      setrole(selected)
-    }, 600)
-  }
+  
+ 
 
-  useEffect(() => {
-    if(role === "student"){
-      navigator('/')
-       
-    }
-  } , [navigator , role])
+ 
 
     const handlechanges = (e) => {
         const {name , value , files} = e.target
@@ -52,6 +41,7 @@ function Signup() {
         formdatasend.append('email' , formdata.email)
         formdatasend.append('number' , formdata.number)
         formdatasend.append('password' , formdata.password)
+        formdatasend.append('role' , formdata.role)
         formdatasend.append('avatar' , formdata.avatar) 
 
 
@@ -65,9 +55,18 @@ function Signup() {
             })
 
             console.log(res.data.user || 'Register succcesfully')
+            localStorage.setItem('user' , JSON.stringify(res.data.user))
+            localStorage.setItem('token' , JSON.stringify(res.data.accesstoken))
             localStorage.setItem('loggedin' , 'true')
             setmessage(res.data.user || 'Register successfully')
-            navigator('/home')
+            
+
+            if(formdata.role === 'teacher'){
+                navigator('/teacher')
+            }
+            else{
+                navigator("/home")
+            }
         }
         catch(error){
            
@@ -84,7 +83,7 @@ function Signup() {
         <div className='bg-white/30 h-screen absolute inset-0  z-10 '></div>
   
        
-{!option ? (
+
 
 <div>
         <form onSubmit={handlesubmit} className='absolute inset-0 mt-24 flex  justify-center item-start z-20 p-4 '>
@@ -123,8 +122,24 @@ function Signup() {
         </div>
         <div className='flex  justify-center'>
         
-        <button type='submit' onClick={getoption} className='bg-purple-200 h-10 w-24 rounded-lg hover:rounded-xl hover:bg-purple-300'>sign up</button>
+       <select
+  name='role'
+  value={formdata.role}
+  onChange={handlechanges}
+  className='bg-purple-200 h-10 w-24 rounded-lg hover:rounded-xl hover:bg-purple-300'
+>
+  <option value="">Select role</option>
+  <option value="teacher">Teacher</option>
+  <option value="student">Student</option>
+</select>
+
         </div>
+        <div className='flex  justify-center'>
+        
+        <button type='submit'  className='bg-purple-200 h-10 w-24 rounded-lg hover:rounded-xl hover:bg-purple-300'>sign up</button>
+        </div>
+
+        
         <div className='flex  justify-center'>
         
         {message && (<p className='text-black'>{message}</p>)}
@@ -135,38 +150,8 @@ function Signup() {
         
         </div>
 
-):(
-   <div className='absolute inset-0 mt-24 flex  justify-center item-start z-20 p-4 '>
-        <motion.div
-            initial={{scale:0 , opacity:0}}
-            animate={{scale:1 , opacity:1}}
-            transition={{type:'spring' , stiffness:20}}
-            
-            className=' space-y-10 bg-white/20 mt-[-2rem] h-full max-h-xl max-h-xl  w-full max-w-2xl p-10 rounded-lg bg-blur-sm shadow-xl'>
-                
+  </>
 
-  {role === 'teacher' && (
-  
-  navigator('/ProfileT')
-  )
-}
- <div>
-                    <button className='absolute  left-[30rem] ' onClick={() =>handleRoleChange("student")}>Student</button>
-                    </div>
-                    <div>
-                    <button className='absolute left-[15rem]' onClick={() =>handleRoleChange("teacher")}>Teacher</button>
-                    </div>
-
-
-            </motion.div>
-                
-
-        
-        </div>
-
-)
-}
-</>
 
       
 

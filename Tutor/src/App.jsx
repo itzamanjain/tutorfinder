@@ -6,7 +6,7 @@ import Navigation from './components/Navigation/Navigation'
 import Signin from './components/register/Signin'
 import ProfileS from './components/Profile/ProfileS'
 import ProfileT from './components/Profile/ProfileT'
-import Watingpage from './components/Watingpage'
+import Teacher from './components/register/Teacher'
 
 function App() {
   return (
@@ -14,12 +14,12 @@ function App() {
       <BrowserRouter>
       <Navigation/>
       <Routes>
-        <Route path='/' element={<Home/>}/>
-        <Route path='/signup' element={<Signup/>}/>
+        <Route path='/' element={<Signup/>}/>
+        <Route path='/Home' element={<Home/>}/>
         <Route path='/signin' element={<Signin/>}/>
         <Route path='/ProfileS' element={<ProfileS/>}/>
         <Route path='/ProfileT' element={<ProfileT/>}/>
-        <Route path='/watingpage' element={<Watingpage/>}/>
+        <Route path='/teacher' element={<Teacher/>}/>
       </Routes>
       </BrowserRouter>
       

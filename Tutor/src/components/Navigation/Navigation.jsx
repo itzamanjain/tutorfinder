@@ -45,14 +45,14 @@ function Navigation() {
       <div className="text-xl font-bold text-black">TutorFinder</div>
 
       <div className="flex items-center space-x-6">
-        {isloggedin ? (
+        {!isloggedin ? (
           <>
-            <NavLink to='/' className={({ isActive }) => isActive ? 'text-orange-400 font-semibold' : 'text-black'}>Home</NavLink>
+            <NavLink to='/home' className={({ isActive }) => isActive ? 'text-orange-400 font-semibold' : 'text-black'}>Home</NavLink>
             <button onClick={handlelogout} className="text-black font-bold hover:text-orange-300">Log out</button>
           </>
         ) : (
           <>
-            <NavLink to='/signup' className={({ isActive }) => isActive ? 'text-orange-400 font-semibold' : 'text-black'}>Sign up</NavLink>
+            <NavLink to='/' className={({ isActive }) => isActive ? 'text-orange-400 font-semibold' : 'text-black'}>Sign up</NavLink>
             <NavLink to='/signin' className={({ isActive }) => isActive ? 'text-orange-400 font-semibold' : 'text-black'}>Sign in</NavLink>
           </>
         )}
